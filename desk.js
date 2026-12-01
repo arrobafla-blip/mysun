@@ -90,7 +90,7 @@
   $("deskAddWidget").addEventListener("click",()=>$("deskWidgetPicker").hidden=false);$("deskCloseWidgetPicker").addEventListener("click",()=>$("deskWidgetPicker").hidden=true);$("deskWidgetPicker").addEventListener("click",e=>{if(e.target===$("deskWidgetPicker"))$("deskWidgetPicker").hidden=true});
   $("deskResetWidgets").addEventListener("click",()=>{if(confirm("Restaurar os widgets iniciais?")){widgets=[{id:"clock-1",type:"clock",title:"Clock",x:250,y:175,w:205,h:126},{id:"calendar-1",type:"calendar",title:"Calendar",x:470,y:175,w:205,h:126},{id:"tasks-1",type:"tasks",title:"Daily tasks",x:690,y:175,w:205,h:126},{id:"water-1",type:"water",title:"Water tracker",x:910,y:175,w:205,h:126}];saveWidgets();renderWidgets()}});
  }
- function updateGreeting(){const hour=new Date().getHours();const greeting=hour<12?"Bom dia":hour<18?"Boa tarde":"Boa noite";const heading=document.querySelector(".desk-home-heading h1");if(heading)heading.textContent=greeting+", flá!";}
+ function updateGreeting(){const hour=new Date().getHours();const greeting=hour<12?"Bom dia":hour<18?"Boa tarde":"Boa noite";const heading=document.querySelector(".desk-home-heading h1");if(heading)heading.innerHTML=greeting+", <span class=\"desk-greeting-name\">flá</span>!";}
  function boot(){
   updateGreeting();mountCalendar();moveGoals();setupBackup();renderWidgets();initWidgets();
   document.addEventListener("click",e=>{
