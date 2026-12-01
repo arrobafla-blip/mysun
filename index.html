@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="128x128" href="icon.png?v=1">
   <link rel="apple-touch-icon" href="icon.png?v=1">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>my sun — your personal space</title>
+  <title>DESK — your personal desktop</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -17,9 +17,9 @@
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#" data-page="home">
-        <span class="brand-folder" aria-hidden="true"><i></i></span><span>my <i>sun</i><small>YOUR GROWTH JOURNAL</small></span>
+        <span class="brand-folder" aria-hidden="true"><i></i></span><span>DESK<small>YOUR PERSONAL DESKTOP</small></span>
       </a>
-      <div class="side-label">YOUR PERSONAL SPACE</div>
+      <div class="side-label">DESK</div>
       <nav class="nav">
         <div class="nav-group-label">DESKTOP</div>
         <button class="nav-link active" data-page="home"><span>⌂</span> Visão geral</button>
@@ -66,10 +66,17 @@
       <header class="topbar">
         <button class="mobile-menu" id="menuBtn" aria-label="Abrir menu">☰</button>
         <div class="top-date" id="todayLabel"></div>
-        <div class="top-right"><span class="sun-dot"></span><span>seu espaço de florescimento</span></div>
+        <div class="top-right"><span class="sun-dot"></span><span>your personal desktop</span></div>
       </header>
 
       <section class="page active" id="page-home">
+<div class="desk-home"><div class="desk-home-heading"><div><p class="eyebrow">YOUR PERSONAL DESKTOP</p><h1>Welcome to <em>DESK.</em></h1><p class="muted">Seu espaço pessoal, organizado do seu jeito.</p></div><button type="button" class="primary-btn" id="deskAddWidget">＋ Add widget</button></div>
+<div class="desk-desktop-area" id="deskCanvas"><div class="desk-launcher-grid" aria-label="Pastas principais">
+<button class="desk-folder-launcher" data-folder="health"><span class="desk-folder-icon"><i></i></span><b>HEALTH</b><small>Nutrition, training & habits</small></button>
+<button class="desk-folder-launcher" data-folder="mind"><span class="desk-folder-icon"><i></i></span><b>MIND</b><small>Journal & self-care</small></button>
+<button class="desk-folder-launcher" data-folder="planner"><span class="desk-folder-icon"><i></i></span><b>PLANNER</b><small>Calendar & to-do lists</small></button>
+<button class="desk-folder-launcher" data-folder="finance"><span class="desk-folder-icon"><i></i></span><b>FINANCE</b><small>Your money, clearly</small></button></div>
+<div id="deskWidgetLayer" class="desk-widget-layer" aria-label="Personalizable widgets"></div><div class="desk-empty-hint" id="deskEmptyHint">Your desktop, your rules. Add and arrange your widgets.</div></div></div>
         <div class="welcome">
           <div><p class="eyebrow">SEU NOVO CAPÍTULO COMEÇA AQUI</p><h1><span id="greetingText">Bom dia</span>, <em>Flá.</em></h1><p class="muted">Não precisa ser perfeito. Só precisa ser seu.</p></div>
           <div class="welcome-sun">☼</div>
@@ -133,7 +140,11 @@
         <article class="card map-card"><div class="map-line" id="miniMap"></div><div class="map-caption"><span>O despertar</span><span>A construção</span><span>A transformação</span></div></article>
       </section>
 
-      <section class="page" id="page-challenge">
+      <section class="page" id="page-calendar"><div class="page-intro"><p class="eyebrow">YOUR TIME, IN ONE PLACE</p><h1>Calendar</h1><p class="muted">Visualize seus registros e acompanhe o mês.</p></div><div id="deskCalendarMount" class="desk-calendar-mount"></div></section>
+<section class="page" id="page-settings"><div class="page-intro"><p class="eyebrow">MAKE DESK YOURS</p><h1>Settings</h1><p class="muted">Preferências, personalização e segurança dos seus dados.</p></div>
+<article class="card feature-form-card"><h2>Desktop & appearance</h2><p class="muted small">Personalize sua área de trabalho e gerencie os widgets.</p><button type="button" class="secondary-btn" id="deskResetWidgets">Reset widget layout</button></article>
+<article class="card feature-form-card"><h2>Data & backup</h2><p class="muted small">Seus registros continuam salvos neste navegador. Exporte backups regularmente para manter uma cópia segura.</p><div id="deskBackupArea" class="desk-backup-area"></div><p class="note">A sincronização em nuvem entre dispositivos ainda precisa de uma conta e de um serviço de armazenamento. Ela não está ativa nesta versão.</p></article></section>
+<section class="page" id="page-challenge">
         <div class="page-intro"><p class="eyebrow">UM COMPROMISSO COM VOCÊ</p><h1>Desafio <em>21 dias</em></h1><p class="muted">21 oportunidades de escolher a pessoa que você quer se tornar.</p></div>
         <article class="card challenge-banner"><div><p class="eyebrow">SUA JORNADA</p><h2 id="challengeHeadline">Tudo começa com uma intenção.</h2><p class="muted" id="challengeSub">Inicie seu ciclo quando estiver pronta.</p><button class="primary-btn" id="startChallenge">Iniciar meu desafio</button></div><div class="banner-moon">☾<span>✧</span></div></article>
         <div class="section-heading"><div><p class="eyebrow">21 PASSOS</p><h2>Calendário de evolução</h2></div><span class="pill" id="challengeCounter">0 de 21 completos</span></div>
@@ -344,18 +355,16 @@
         <article class="card feature-form-card"><form id="financeGoalForm" class="feature-form"><label>Nome do objetivo<input id="financeGoalTitle" maxlength="80" required placeholder="Ex.: reserva de emergência"></label><div class="feature-form-grid"><label>Valor desejado (R$)<input id="financeGoalTarget" type="number" min="0.01" step="0.01" required></label><label>Quanto já tenho (R$)<input id="financeGoalCurrent" type="number" min="0" step="0.01" value="0"></label></div><button class="primary-btn">Criar meta</button></form><div id="financeGoals" class="finance-goals"></div></article>
         <p class="note">Organizador manual, sem conexão bancária. Valores são registrados em centavos para evitar imprecisão de casas decimais.</p>
       </section>
-      <section class="page" id="page-lifelist">
-        <div class="page-intro"><p class="eyebrow">A VIDA TAMBÉM ACONTECE FORA DA ROTINA</p><h1>Minha <em>Life List</em></h1><p class="muted">Uma lista viva de experiências, aventuras, aprendizados e coisas que você quer fazer — grandes ou pequenas.</p></div>
-        <article class="card feature-form-card"><p class="eyebrow">ADICIONAR À LISTA</p><form id="lifeForm" class="feature-form"><label>O que você quer viver?<input id="lifeTitle" maxlength="100" required placeholder="Ex.: fazer uma aula de cerâmica"></label><div class="feature-form-grid"><label>Categoria<select id="lifeCategory"><option>Experiências</option><option>Viagens</option><option>Aprendizado</option><option>Família</option><option>Amizades</option><option>Coragem</option><option>Projetos pessoais</option><option>Outros</option></select></label><label>Quando gostaria?<input id="lifeDate" type="date"></label></div><button class="primary-btn">Adicionar à minha Life List</button></form></article>
-        <div class="section-heading"><div><p class="eyebrow">SEUS DESEJOS EM MOVIMENTO</p><h2>O que quero viver</h2></div><span class="pill" id="lifeCount">0 itens</span></div><div id="lifeList" class="life-list"></div>
-      </section>
-      <section class="page" id="page-tasks">
-        <div class="page-intro"><p class="eyebrow">TIRE AS PENDÊNCIAS DA CABEÇA</p><h1>Minha <em>lista</em></h1><p class="muted">Tudo o que você precisa lembrar de fazer, mesmo quando ainda não tem uma data definida.</p></div>
-        <article class="card feature-form-card"><p class="eyebrow">NOVA PENDÊNCIA</p><form id="taskForm" class="feature-form">
+      <section class="page" id="page-lifelist"><div class="page-intro"><p class="eyebrow">NO DEADLINE NEEDED</p><h1>Life <em>List</em></h1><p class="muted">Uma lista simples de coisas que você precisa fazer, resolver ou não quer esquecer. Sem data obrigatória.</p></div>
+<article class="card feature-form-card"><p class="eyebrow">ADD A TO-DO</p><form id="lifeForm" class="feature-form life-simple-form"><label>O que preciso fazer?<input id="lifeTitle" maxlength="120" required placeholder="Ex.: organizar documentos, marcar consulta..."></label><button class="primary-btn" type="submit">＋ Add to list</button></form></article>
+<div class="section-heading"><div><p class="eyebrow">YOUR PERSONAL CHECKLIST</p><h2>Things to do</h2></div><span class="pill" id="lifeCount">0 itens</span></div><div id="lifeList" class="life-list life-simple-list"></div></section>
+<section class="page" id="page-tasks">
+        <div class="page-intro"><p class="eyebrow">TIRE AS PENDÊNCIAS DA CABEÇA</p><h1><em>Tasks</em></h1><p class="muted">Tarefas com prazo, prioridade e acompanhamento de status.</p></div>
+        <article class="card feature-form-card"><p class="eyebrow">NEW TASK</p><form id="taskForm" class="feature-form">
           <label>O que preciso fazer?<input id="taskTitle" maxlength="120" required placeholder="Ex.: pesquisar uma cadeira para o escritório"></label>
           <div class="feature-form-grid"><label>Categoria<select id="taskCategory"><option>Pessoal</option><option>Casa</option><option>Família</option><option>Trabalho</option><option>Saúde</option><option>Financeiro</option><option>Estudos</option><option>Outros</option></select></label><label>Prioridade<select id="taskPriority"><option value="normal">Normal</option><option value="alta">Alta</option><option value="baixa">Baixa</option></select></label></div>
           <div class="feature-form-grid"><label>Prazo (opcional)<input id="taskDue" type="date"></label><label>Observações (opcional)<input id="taskNotes" maxlength="220" placeholder="Detalhes ou lembretes"></label></div>
-          <button class="primary-btn">Adicionar à minha lista</button>
+          <button class="primary-btn">Add task</button>
         </form></article>
         <div class="section-heading"><div><p class="eyebrow">O QUE ESTÁ PENDENTE</p><h2>Minhas tarefas</h2></div><span class="pill" id="taskCount">0 pendências</span></div>
         <div class="list-filters"><label>Categoria<select id="taskFilter"><option value="">Todas as categorias</option><option>Pessoal</option><option>Casa</option><option>Família</option><option>Trabalho</option><option>Saúde</option><option>Financeiro</option><option>Estudos</option><option>Outros</option></select></label><label>Status<select id="taskStatusFilter"><option value="open">Pendentes</option><option value="all">Todas</option><option value="done">Concluídas</option></select></label></div>
@@ -395,11 +404,15 @@
           <article class="card meditation-card"><span>💗 · 6 MIN</span><h3>Acolhimento e autocompaixão</h3><p class="muted small">Para dias difíceis, autocrítica ou sensação de não estar dando conta.</p><details><summary>Começar meditação</summary><div class="meditation-script"><p>Encontre uma posição confortável. Se fizer sentido, coloque uma mão sobre o peito ou sobre o abdômen.</p><p>Respire naturalmente e reconheça como você está agora. Não precisa fingir que está tudo bem.</p><p>Repita mentalmente: “Este momento é difícil, e eu posso me tratar com gentileza.”</p><p>Lembre-se de que outras pessoas também enfrentam dias imperfeitos. Você não precisa resolver tudo neste instante.</p><p>Pergunte: “O que eu diria a alguém que amo se estivesse vivendo isso?” Experimente oferecer a si mesma as mesmas palavras.</p><p>Finalize escolhendo um gesto pequeno de cuidado para hoje: água, descanso, pedir ajuda, sair um pouco ao ar livre ou simplesmente pausar.</p></div></details></article>
         </div><p class="note">As meditações são textos de atenção plena, não substituem cuidado profissional. Se alguma prática causar desconforto, interrompa e volte ao seu ritmo habitual de respiração.</p>
       </section>
-      <footer>feito com intenção <span>☼</span> my sun · sua jornada, seu ritmo</footer>
+      <footer>DESK <span>✦</span> your personal desktop</footer>
     </main>
   </div>
-  <div class="toast" id="toast"></div>
+  <div id="deskWindowLayer" class="desk-window-layer" aria-live="polite"></div>
+<div id="deskDock" class="desk-dock"><button type="button" data-folder="health" aria-label="Health">♡</button><button type="button" data-folder="mind" aria-label="Mind">◌</button><button type="button" data-folder="planner" aria-label="Planner">▦</button><button type="button" data-folder="finance" aria-label="Finance">＄</button><i class="desk-dock-divider"></i><button type="button" data-open-settings aria-label="Settings">⚙</button><div id="deskDockWindows" class="desk-dock-windows"></div></div>
+<div id="deskWidgetPicker" class="desk-widget-picker" hidden><div class="desk-picker-card"><div class="desk-picker-heading"><div><p class="eyebrow">PERSONALIZE YOUR SPACE</p><h2>Add a widget</h2></div><button type="button" id="deskCloseWidgetPicker">×</button></div><div id="deskWidgetOptions" class="desk-widget-options"></div></div></div>
+<div id="deskPageStash" hidden></div><div class="toast" id="toast"></div>
   <script src="app.js"></script>
   <script src="features.js"></script>
+  <script src="desk.js"></script>
 </body>
 </html>

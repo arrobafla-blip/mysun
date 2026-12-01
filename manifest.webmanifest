@@ -1,11 +1,11 @@
 {
-  "name": "my sun",
-  "short_name": "my sun",
+  "name": "DESK — your personal desktop",
+  "short_name": "DESK",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f8f1ed",
-  "theme_color": "#f8f1ed",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icon.png",
