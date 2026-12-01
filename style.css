@@ -438,3 +438,6 @@ input,textarea,select{cursor:text}.app-shell{display:block;min-height:100vh}.sid
 /* Mascote DESK */
 .desk-mascot{position:absolute;right:26px;bottom:10px;width:clamp(150px,17vw,220px);height:auto;max-height:68%;object-fit:contain;object-position:bottom right;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(80,45,67,.08))}
 @media(max-width:760px){.desk-mascot{right:7px;bottom:8px;width:clamp(82px,25vw,112px);max-height:38%;opacity:.94}}
+
+/* Nome na saudação com degradê rosa */
+.desk-greeting-name{display:inline-block;background:linear-gradient(105deg,#f7a1c4 0%,#ec4899 48%,#c026d3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
