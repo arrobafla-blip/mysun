@@ -436,7 +436,9 @@ input,textarea,select{cursor:text}.app-shell{display:block;min-height:100vh}.sid
 @media(max-width:760px){.desk-dock-close{opacity:1;width:14px;height:14px;right:-3px;top:-4px;font-size:10px}.desk-window-controls button{width:27px;height:27px}}
 
 /* Mascote DESK */
-.desk-mascot{position:absolute;right:26px;bottom:10px;width:clamp(150px,17vw,220px);height:auto;max-height:68%;object-fit:contain;object-position:bottom right;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(80,45,67,.08))}
+.desk-mascot{position:absolute;right:26px;bottom:10px;width:clamp(150px,17vw,220px);height:auto;max-height:68%;object-fit:contain;object-position:bottom right;z-index:1;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(80,45,67,.08));transform-origin:50% 100%;animation:deskMascotFloat 5.8s ease-in-out infinite;will-change:transform}
+@keyframes deskMascotFloat{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}25%{transform:translate3d(-2px,-5px,0) rotate(-1deg)}50%{transform:translate3d(0,-9px,0) rotate(0deg)}75%{transform:translate3d(2px,-4px,0) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.desk-mascot{animation:none;transform:none;will-change:auto}}
 @media(max-width:760px){.desk-mascot{right:7px;bottom:8px;width:clamp(82px,25vw,112px);max-height:38%;opacity:.94}}
 
 /* Nome na saudação com degradê rosa */
